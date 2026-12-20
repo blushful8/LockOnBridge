@@ -19,7 +19,7 @@
 </head>
 <body>
   <h1>Privacy Policy for LockOn</h1>
-  <p>Effective date: 7 November 2026</p>
+  <p>Effective date: 20 December 2026</p>
   <p>This policy describes the Android app LockOn. It explains what information stays on your phone, what is sent only to a computer you choose on your local network, the public reference files the app may download, and the usage data and crash reports sent to Google. LockOn has no user accounts and no advertising.</p>
 
   <h2>Who we are</h2>
@@ -29,7 +29,7 @@
   <p>The following is saved in the app’s private storage and is not uploaded to the publisher:</p>
   <ul>
     <li>The local network address of the computer you enter, the optional Bridge port, and the Bridge pairing code containing its access token and certificate fingerprint.</li>
-    <li>Your choices in the app, including language and whether you finished the first setup.</li>
+    <li>Your choices in the app, including language, whether you finished the first setup, and whether the local network permission has been requested.</li>
     <li>Match history recorded on this phone: vehicle name and game identifier, branch, duration, time, outcome, a Bridge session id when Bridge issued one, and any research points and silver lions. Those reward numbers come from a combat-feed line the game printed, from you, or from LockOn Bridge.</li>
     <li>A cache of public vehicle reference data (such as battle rating, premium flag, research cost, and image address) after the app downloads it.</li>
     <li>A cache of the public research tree, the vehicles you mark as already researched or as a goal, and the RP counted toward that goal.</li>
@@ -37,6 +37,7 @@
   <p>You can erase match history with Clear in History. That does not erase research marks. Uninstalling LockOn removes the app’s local storage, including settings, research marks, and the catalog cache. It does not delete a backup already stored in your device account.</p>
 
   <h2>Your computer on the local network</h2>
+  <p>On Android 17 and later, LockOn requests access to the local network (shown by Android as a nearby devices permission). It uses this access to connect to the computer address you provide, read War Thunder telemetry, and communicate with your optional paired Bridge, including during background session recording. LockOn does not use this permission to discover nearby devices or determine your physical location. If you deny or revoke it, these local connections stop until you grant it; your saved history and research remain available. You can manage the permission in Android settings. Earlier supported Android versions allow these connections without this separate permission.</p>
   <p>When you enter a computer address, LockOn reads match data from the game's local web server over HTTP on your local network. This connection is not encrypted. It is read-only and does not carry the Bridge pairing token. The publisher does not receive these requests.</p>
   <p>If you turn on LockOn Bridge, the app also talks to the Bridge program on that same computer over HTTPS. The app verifies the Bridge certificate against the fingerprint in your pairing code. Bridge can send match-result values to the phone. The pairing code’s access token is sent only to that Bridge computer to authenticate the phone. It is not sent to the publisher, the public vehicle catalog, the research-tree provider, or Firebase.</p>
 
@@ -57,6 +58,7 @@
     <li>Approximate country derived by Google from the network path used to upload events (not precise GPS location).</li>
     <li>Technical app and device information such as app version, OS version, and device model.</li>
     <li>Crash and ANR stacks, including breadcrumbs that help diagnose failures.</li>
+    <li>Non-fatal technical diagnostics, including the operation that failed, a predefined failure reason, the HTTP status when relevant, and the Android API level. Research diagnostics can also identify the data source and the fallback used. Bridge reward diagnostics include a predefined reason for a missing reward report. These diagnostic events do not include raw server responses, entered addresses, pairing tokens, or match records.</li>
     <li>Identifiers generated for an app installation, such as the Analytics app instance ID, Firebase installation ID and Crashlytics installation UUID. Google uses them to associate events and crashes with an installation and measure how many installations are affected by a crash.</li>
   </ul>
   <p>LockOn does not include match history, your PC's local address, Bridge pairing codes or Gaijin account details in its analytics events or crash report metadata. The identifiers above identify an installation of LockOn and are separate from the Android advertising ID, which LockOn does not collect. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a> for details on Google's processing.</p>
@@ -77,7 +79,7 @@
   <p>If you allow notifications, LockOn uses them only to show that a session is being recorded or that the app is checking whether your computer is reachable. They are not used for marketing.</p>
 
   <h2>Device backup</h2>
-  <p>Android backup and device transfer can include match history, research marks, and the vehicle-catalog cache. The settings file is excluded, so a restored phone does not receive the PC address, Bridge port, pairing code, or language. That copy is handled by the device maker or account provider, not by the publisher of LockOn. Turning backup off stops new copies. Copies already stored in that account remain until you delete them.</p>
+  <p>Android backup and device transfer can include match history, research marks, and the vehicle-catalog cache. The app settings file and the local network permission-request preference are excluded, so a restored phone does not receive the PC address, Bridge port, pairing code, or language, and LockOn can request local network access afresh. That copy is handled by the device maker or account provider, not by the publisher of LockOn. Turning backup off stops new copies. Copies already stored in that account remain until you delete them.</p>
 
   <h2>Children</h2>
   <p>LockOn is not directed at children under 13, and the publisher does not knowingly collect personal information from children.</p>
